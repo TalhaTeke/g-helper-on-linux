@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build & packaging artifacts
+build/
+dist/
+*.deb
+
+# Tests & caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime config
+config.json
+*.json.bak
+*.json.tmp
+
+# IDE
+.vscode/
+.idea/
