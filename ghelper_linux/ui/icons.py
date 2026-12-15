@@ -80,6 +80,6 @@ def make_tray_icon(gpu_mode: int = 1, size: int = 64) -> QtGui.QIcon:
     font = QtGui.QFont("Segoe UI", int(size * 0.48), QtGui.QFont.Weight.Bold)
     p.setFont(font)
     p.setPen(accent)
-    p.drawText(QtCore.QRectF(0, -1, size, size), QtCore.Qt.AlignmentFlag.AlignCenter, "G")
+    p.drawText(QtCore.QRect(0, -1, size, size), QtCore.Qt.AlignmentFlag.AlignCenter, "G")
     p.end()
     return QtGui.QIcon(pm)

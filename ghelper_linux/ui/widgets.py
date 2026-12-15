@@ -202,7 +202,7 @@ class FanCurveWidget(QtWidgets.QWidget):
         font.setBold(True)
         font.setPointSize(9)
         p.setFont(font)
-        p.drawText(QtCore.QRectF(10, 4, self.width() - 20, 18), QtCore.Qt.AlignmentFlag.AlignLeft, self.title)
+        p.drawText(QtCore.QRect(10, 4, self.width() - 20, 18), QtCore.Qt.AlignmentFlag.AlignLeft, self.title)
 
         r = self._plot_rect()
         grid_pen = QtGui.QPen(QtGui.QColor(pal.chart_grid), 1, QtCore.Qt.PenStyle.DotLine)
@@ -216,14 +216,14 @@ class FanCurveWidget(QtWidgets.QWidget):
             p.setPen(grid_pen)
             p.drawLine(QtCore.QPointF(r.left(), y), QtCore.QPointF(r.right(), y))
             p.setPen(QtGui.QColor(pal.fore_muted))
-            p.drawText(QtCore.QRectF(2, y - 7, 30, 14), QtCore.Qt.AlignmentFlag.AlignRight, f"{pct}%")
+            p.drawText(QtCore.QRect(2, round(y - 7), 30, 14), QtCore.Qt.AlignmentFlag.AlignRight, f"{pct}%")
 
         for temp in (30, 50, 70, 90, 100):
             x = r.left() + ((temp - self.MIN_TEMP) / (self.MAX_TEMP - self.MIN_TEMP)) * r.width()
             p.setPen(grid_pen)
             p.drawLine(QtCore.QPointF(x, r.top()), QtCore.QPointF(x, r.bottom()))
             p.setPen(QtGui.QColor(pal.fore_muted))
-            p.drawText(QtCore.QRectF(x - 14, r.bottom() + 3, 28, 14), QtCore.Qt.AlignmentFlag.AlignCenter, f"{temp}°")
+            p.drawText(QtCore.QRect(round(x - 14), round(r.bottom() + 3), 28, 14), QtCore.Qt.AlignmentFlag.AlignCenter, f"{temp}°")
 
         # Curve polyline & fill
         if len(self._points) >= 2:
