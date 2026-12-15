@@ -1,0 +1,18 @@
+# G-Helper Linux udev rules for ASUS laptop sysfs controls
+# Allows desktop users in group 'plugdev' (default on Debian/Ubuntu) to adjust
+# thermal profiles, fan curves, battery charge limit, and keyboard backlight.
+
+ACTION=="add|change", SUBSYSTEM=="platform", KERNEL=="asus-nb-wmi", \
+  RUN+="/bin/sh -c 'for f in throttle_thermal_policy dgpu_disable gpu_mux_mode panel_od mini_led_mode fn_lock; do [ -e /sys%p/$f ] && chgrp plugdev /sys%p/$f && chmod 0664 /sys%p/$f; done'"
+
+ACTION=="add|change", SUBSYSTEM=="firmware-attributes", KERNEL=="asus-armoury", \
+  RUN+="/bin/sh -c 'find /sys%p/attributes -name current_value -exec chgrp plugdev {} + -exec chmod 0664 {} +'"
+
+ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="BAT*", \
+  RUN+="/bin/sh -c '[ -e /sys%p/charge_control_end_threshold ] && chgrp plugdev /sys%p/charge_control_end_threshold && chmod 0664 /sys%p/charge_control_end_threshold'"
+
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="asus::kbd_backlight", \
+  RUN+="/bin/sh -c 'for f in brightness kbd_rgb_mode; do [ -e /sys%p/$f ] && chgrp plugdev /sys%p/$f && chmod 0664 /sys%p/$f; done'"
+
+ACTION=="add|change", SUBSYSTEM=="hwmon", ATTR{name}=="asus_custom_fan_curve", \
+  RUN+="/bin/sh -c 'find /sys%p -maxdepth 1 \( -name \"pwm*_enable\" -o -name \"pwm*_auto_point*\" \) -exec chgrp plugdev {} + -exec chmod 0664 {} +'"

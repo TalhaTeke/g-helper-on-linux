@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=G-Helper
+GenericName=ASUS Laptop Control
+Comment=Lightweight control tool for ASUS laptops on Linux
+Exec=ghelper
+Icon=ghelper
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=asus;rog;tuf;fan;gpu;battery;armoury;
+StartupNotify=false

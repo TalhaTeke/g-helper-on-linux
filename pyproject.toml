@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghelper-linux"
+version = "0.1.0"
+description = "Lightweight control tool for ASUS laptops on Linux (Debian/Ubuntu), modeled after G-Helper"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.4",
+]
+
+[project.scripts]
+ghelper = "ghelper_linux.app:main"
+
+[tool.setuptools.packages.find]
+include = ["ghelper_linux*"]

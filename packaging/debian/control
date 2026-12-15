@@ -1,0 +1,15 @@
+Package: ghelper-linux
+Version: 0.1.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-pyqt6 | python3-pyside6, policykit-1 | polkitd, x11-xserver-utils | wlr-randr | kscreen
+Recommends: power-profiles-daemon, psmisc
+Suggests: asusctl, supergfxctl
+Maintainer: G-Helper Linux Contributors <support@example.invalid>
+Description: Lightweight control tool for ASUS laptops on Linux
+ G-Helper Linux is a lightweight PyQt6 control panel modeled after G-Helper.
+ It provides a hybrid backend (asusctl/supergfxctl D-Bus + direct Linux sysfs)
+ for performance modes, custom fan curves, CPU power limits, GPU Eco/MUX
+ switching, display refresh rate automation, Aura keyboard lighting, and
+ battery charge limits.
