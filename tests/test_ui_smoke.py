@@ -20,6 +20,7 @@ from ghelper_linux.config import AppConfig
 from ghelper_linux.i18n import Translator
 from ghelper_linux.ui.extra_dialog import ExtraDialog
 from ghelper_linux.ui.fans_dialog import FansDialog
+from ghelper_linux.ui.icons import make_tray_icon
 from ghelper_linux.ui.main_window import MainWindow
 from ghelper_linux.ui.qt import QtWidgets
 
@@ -88,6 +89,8 @@ class TestUiSmoke(unittest.TestCase):
             fans = FansDialog(cfg, t, perf, win.palette)
             fans.load_mode(1)
             self.assertEqual(len(fans.chart_cpu.points()), 8)
+            self.assertFalse(fans.chart_cpu.grab().isNull())
+            self.assertFalse(make_tray_icon(0).isNull())
 
             extra = ExtraDialog(
                 cfg,

@@ -35,6 +35,11 @@ class TestSysfsBackends(unittest.TestCase):
         p.write_text(content, encoding="utf-8")
         return p
 
+    def test_sysfs_path_idempotent(self):
+        first = self.sysfs.path("/sys/devices/platform/asus-nb-wmi")
+        second = self.sysfs.path(first)
+        self.assertEqual(first, second)
+
     def test_performance_mode_and_fan_curve_sysfs(self):
         self._mk("sys/devices/platform/asus-nb-wmi/throttle_thermal_policy", "0\n")
         self._mk("sys/class/hwmon/hwmon3/name", "asus_custom_fan_curve\n")
