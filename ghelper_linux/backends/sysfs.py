@@ -20,6 +20,9 @@ class SysfsHelper:
     def path(self, rel_or_abs: str | Path) -> Path:
         raw = str(rel_or_abs)
         if str(self.root) != "/":
+            p = Path(raw)
+            if p == self.root or self.root in p.parents:
+                return p
             return self.root / raw.lstrip("/\\")
         return Path(raw)
 
